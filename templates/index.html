@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Flask App</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <div class="container">
+        <h2>🚀Flask App!🚀</h2>
+
+        <!-- Form -->
+        <form method="POST">
+            <div class="input-group">
+                <input type="text" name="data" placeholder="Enter something..." required>
+            </div>
+            <button type="submit">Submit</button>
+        </form>
+
+        <!-- Display Submitted Data -->
+        {% if data %}
+            <h3 style="margin-top:20px; color:#333;">Submitted Data:</h3>
+            <ul style="margin-top:10px; text-align:left;">
+                {% for item in data %}
+                    <li>{{ item[0] }}</li>
+                {% endfor %}
+            </ul>
+        {% endif %}
+    </div>
+
+</body>
+</html>
